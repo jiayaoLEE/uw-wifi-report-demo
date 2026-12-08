@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR code posters</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page wide">
+    <div class="no-print">
+      <h1>QR code posters</h1>
+      <p class="hint" style="font-size:15px">Each code opens the report page with its place already filled in. Print on letter paper, two per page, and post where students have trouble.</p>
+      <label class="label" for="base">Report page link</label>
+      <input type="url" id="base">
+      <p class="hint">To try on a phone, change this to an address the phone can open, then scan.</p>
+      <div class="toolbar" style="margin-top:16px">
+        <button class="btn small" type="button" id="print">Print posters</button>
+        <a class="btn small" href="index.html">Open report page without a code</a>
+      </div>
+    </div>
+    <div class="posters" id="posters"></div>
+    <p class="footer">Student pilot. Not an official UW-IT service. · <a href="index.html">Report page</a> · <a href="admin.html">Dashboard</a></p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="js/qr.js"></script>
+</body>
+</html>

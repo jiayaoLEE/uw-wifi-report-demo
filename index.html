@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Report a Wi-Fi problem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+
+  <main class="page">
+    <form id="form" novalidate>
+      <p class="place" id="place-line"></p>
+      <h1>What's wrong with the Wi-Fi?</h1>
+
+      <div id="where-block" hidden style="margin-bottom:20px">
+        <label class="label" for="where">Where are you?</label>
+        <select id="where"></select>
+        <p class="hint" id="where-hint" hidden>Your last place. Change it if you've moved.</p>
+        <p class="error" id="where-error" hidden>Choose where you are.</p>
+      </div>
+
+      <div class="options" role="radiogroup" aria-label="Problem" id="symptoms"></div>
+      <p class="error" id="symptom-error" hidden>Choose what's wrong.</p>
+
+      <span class="label" id="network-label">Which network are you on?</span>
+      <div id="detected" class="detected" hidden></div>
+      <div class="chips" role="radiogroup" aria-labelledby="network-label" id="networks"></div>
+      <p class="error" id="network-error" hidden>Choose a network, or "Not sure".</p>
+
+      <label class="label" for="note">Anything else? <span style="font-weight:400">(optional)</span></label>
+      <textarea id="note" maxlength="200" placeholder="Poll Everywhere wouldn't load during lecture"></textarea>
+
+      <div class="test" aria-live="polite">
+        <span id="test-text">Checking your connection…</span>
+        <div class="bar" aria-hidden="true"><span id="test-bar"></span></div>
+      </div>
+
+      <button class="btn primary" type="submit" id="submit">Send report</button>
+      <p class="hint" style="text-align:center">Takes about 10 seconds. No sign-in needed.</p>
+    </form>
+
+    <section id="done" hidden aria-live="polite">
+      <div class="done-icon" id="done-icon"></div>
+      <h1 id="done-title">Report sent</h1>
+      <div id="done-body"></div>
+      <div class="stack">
+        <a class="btn block" id="email-btn"></a>
+        <p class="hint" style="margin-top:-2px">Optional. Opens an email to help@uw.edu with your report filled in, so UW-IT can look at your device. Add your Wi-Fi address (MAC) before sending.</p>
+        <button class="btn block" type="button" id="again">Report another problem</button>
+      </div>
+      <div class="invite" id="invite" hidden>
+        <p class="invite-title">Want to give UW-IT more detail?</p>
+        <p class="invite-body">Add our free Shortcut. Next time, one tap opens this page with your access point, signal strength and Wi-Fi address filled in.</p>
+        <div class="flow small" aria-hidden="true">
+          <div class="f-step"><span class="f-icon" data-icon="tap"></span>Tap the Shortcut</div>
+          <span class="f-arrow" data-icon="arrow" data-size="16"></span>
+          <div class="f-step"><span class="f-icon" data-icon="form"></span>Details fill in</div>
+          <span class="f-arrow" data-icon="arrow" data-size="16"></span>
+          <div class="f-step"><span class="f-icon" data-icon="send"></span>You tap Send</div>
+        </div>
+        <a class="btn block" id="invite-link" href="shortcut.html">See what it does and add it</a>
+        <p class="hint">About a minute to add. iPhone, iPad and Mac.</p>
+      </div>
+    </section>
+
+    <p class="footer">
+      Student pilot to help UW-IT find Wi-Fi problems. Not an official UW-IT service.<br>
+      Demo pages: <a href="qr.html">QR codes</a> · <a href="admin.html">Dashboard</a>
+    </p>
+  </main>
+
+  <script type="module" src="js/report.js"></script>
+</body>
+</html>

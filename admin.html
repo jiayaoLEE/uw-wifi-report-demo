@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi report dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page wide">
+    <h1>Wi-Fi report dashboard</h1>
+    <p class="hint" style="font-size:15px">Only the person running the pilot sees this page. Send a same-day alert when a spot is confirmed, and review the daily email before sending it to UW-IT yourself. UW-IT keeps its logs for only 7 days.</p>
+
+    <div class="toolbar">
+      <button class="btn small" type="button" id="seed">Load a sample week</button>
+      <button class="btn small" type="button" id="csv">Download CSV</button>
+      <button class="btn small" type="button" id="copy">Copy daily email</button>
+      <button class="btn small" type="button" id="clear">Clear all reports</button>
+      <a class="btn small" id="try-shortcut">Try the Shortcut version</a>
+      <span class="hint" id="toast" aria-live="polite" style="align-self:center"></span>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+
+    <div class="two">
+      <section>
+        <h2>Problem spots, last 7 days</h2>
+        <p class="hint" style="margin:-4px 0 10px">3 or more devices in the same building within 15 minutes</p>
+        <div id="spots"></div>
+      </section>
+      <section>
+        <h2>Daily email to UW-IT <span class="hint" style="font-weight:400">last 24 hours</span></h2>
+        <pre class="email" id="email"></pre>
+      </section>
+    </div>
+
+    <h2>All reports</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Time</th><th>Place</th><th>Problem</th><th>Network</th><th>AP</th><th>Signal</th><th>Response</th><th>Device</th><th>Seen from</th><th>MAC</th><th>Status</th><th>Notes for UW-IT</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+
+    <p class="footer">Student pilot. Not an official UW-IT service. · <a href="index.html">Report page</a> · <a href="qr.html">QR codes</a></p>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
